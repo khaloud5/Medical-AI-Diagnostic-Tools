@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cellular Automata Epidemic Predictor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6rem; }
+  canvas { border: 1px solid #ccc; background: #111; max-width: 100%; display: block; margin: 12px 0; }
+  .controls label { display: inline-block; margin-right: 8px; }
+  .controls button { margin-top: 10px; margin-right: 8px; padding: 8px 16px; cursor: pointer; }
+  .ref { font-size: 0.85rem; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Cellular Automata Epidemic Predictor</h1>
+
+<p>
+  A spatially explicit cellular automaton (CA) model of infectious disease spread, implementing a stochastic
+  SIR (Susceptible–Infected–Recovered) transition rule on a discrete 2D lattice. Each cell represents a local
+  population unit whose state updates at each time step as a function of its neighborhood infection density,
+  transmission probability, and recovery rate — a standard discrete-space, discrete-time alternative to
+  compartmental ODE models of epidemic dynamics (cf. Kermack–McKendrick SIR formulation, and CA-based epidemic
+  modeling approaches reviewed in White, del Rey &amp; Sánchez, 2007, <em>Applied Mathematics and Computation</em>).
+</p>
+
+<p>
+  The reference implementation of the update rule is provided as a standalone Java console program
+  (<code>EpidemicCA.java</code> in this folder). This page (<code>epidemic.js</code>) is an equivalent
+  client-side reimplementation of the same update rules for interactive, browser-based exploration and teaching.
+  Parameters (transmission probability β, recovery rate γ) are user-adjustable.
+</p>
+
+<canvas id="epidemicCanvas" width="500" height="500"></canvas>
+<div class="controls">
+    <label for="beta">Transmission probability β (0–1):</label>
+    <input type="range" id="beta" min="0" max="100" value="30"><br>
+    <label for="gamma">Recovery rate γ (0–1):</label>
+    <input type="range" id="gamma" min="0" max="100" value="10"><br>
+    <button onclick="startEpidemic()">Run Simulation</button>
+    <button onclick="resetEpidemic()">Reset</button>
+</div>
+<p id="epidemicStats">Susceptible: -- | Infected: -- | Recovered: --</p>
+
+<p class="ref">
+  Reference for CA-based epidemic modeling methodology: White SH, del Rey AM, Sánchez GR. Modeling epidemics
+  using cellular automata. <em>Applied Mathematics and Computation.</em> 2007;186(1):193–202.
+  doi:10.1016/j.amc.2006.06.126.
+</p>
+
+<script src="epidemic.js"></script>
+
+</body>
+</html>

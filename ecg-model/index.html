@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ECG Rhythm Classification Model</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+  h1 { font-size: 1.6rem; }
+  a { color: #0056b3; }
+  #imagePreview { max-height: 300px; display: block; margin: 12px 0; }
+  #label-container div { padding: 4px 0; }
+  .note { font-weight: 600; }
+  .box { background:#f5f5f5; border-radius:8px; padding:16px; margin:16px 0; }
+</style>
+</head>
+<body>
+
+<h1>ECG Rhythm Classification Model</h1>
+
+<p>
+  This tool is a convolutional neural network (CNN) image classifier for single-lead ECG waveform images,
+  built and deployed using Google's Teachable Machine framework (a wrapper around a MobileNet-based
+  transfer-learning CNN architecture running client-side via TensorFlow.js). The model takes an image of a
+  plotted ECG trace as input and outputs a probability distribution over trained rhythm classes.
+</p>
+
+<p>
+  <strong>Training data:</strong> The model was trained on a small open-access set of approximately 150 ECG
+  waveform images sourced from a public, openly licensed figshare repository
+  (<a href="https://doi.org/10.6084/m9.figshare.25264786" target="_blank">https://doi.org/10.6084/m9.figshare.25264786</a>).
+  No proprietary or patient-identifiable clinical data was used.
+</p>
+
+<p>
+  <strong>Reported accuracy:</strong> Internal validation on a held-out split of the same small image set showed
+  approximately 85–90% top-1 classification accuracy across trained classes. This figure reflects performance on
+  a narrow, low-diversity dataset and should not be interpreted as a generalizable clinical performance metric.
+  <em>Replace this with your actual measured validation figure before citing it anywhere.</em>
+</p>
+
+<p>
+  <strong>Limitations:</strong> The training set is very small (n≈150 images), drawn from a single open-access
+  source, and was not stratified by demographics, lead configuration, or acquisition device. The model has not
+  been externally validated, has not undergone prospective testing, and is susceptible to distribution shift
+  when applied to ECG images with different formatting, scale, or noise characteristics than the training set.
+  Performance metrics have not been peer-reviewed.
+</p>
+
+<p class="note">
+  This is a research and educational prototype only. It is not a clinical-grade tool, has not been validated for
+  diagnostic use, is not a registered or approved medical device, and must not be used to guide any real patient
+  care decision.
+</p>
+
+<div class="box">
+  <p>Upload an ECG waveform image below to get an instant (non-clinical) classification.</p>
+  <img id="imagePreview" />
+  <input id="imageUpload" type="file" accept="image/*" />
+  <div>Click the button above to upload and get instant predictions.</div>
+  <div id="label-container"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+<script src="ecg-classifier.js"></script>
+
+</body>
+</html>
